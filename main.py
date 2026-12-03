@@ -1,10 +1,10 @@
 from systemGH import grades_check
-from DataGrades import data_grade_change
+from DataGrades import data_grade_change, clear_menu
 
 def menu():
     while True:
         print(f"{"-"*40}\n{" "*10}GradeHelper by exxeqa\n{"-"*40}")
-        print("1. How many grades do I need to get to improve my grade\n2. Load your grades\n3. Exit")
+        print("1. How many grades do I need to get to improve my grade\n2. Add new subjects, grades\n3. Subject clear menu\n4. Exit")
         choose = int(input("Choose mode: "))
         if choose == 1:
             needed_grades, avgG, avgN, subject = grades_check()
@@ -14,9 +14,12 @@ def menu():
             data_grade_change()
             continue
         elif choose == 3:
+            clear_menu()
+            continue
+        elif choose == 4:
             break
         else:
-            print("Print between 1-3")
+            print("Print between 1-4")
             continue
 
 menu()
