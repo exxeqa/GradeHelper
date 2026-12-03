@@ -6,7 +6,7 @@ def data_grade_load():
     data = ast.literal_eval(data)
     return data
 
-def data_grade_export():
+def data_grade_change():
     data = data_grade_load()
     amount = int(input("How many subjects you want add: "))
     for i in range(amount):
