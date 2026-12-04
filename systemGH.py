@@ -1,6 +1,7 @@
 from DataGrades import data_grade_load
 grades = []
 avgG = 0
+
 def grades_check():
     global grades, avgG
     data = data_grade_load()
