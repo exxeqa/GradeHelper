@@ -15,17 +15,18 @@ def settings_load():
 def settings_change():
     data = settings_load()
     choose = 0
-    G = 0
     while True:
         try:
-            choose = int(input("1. Grade that will be used in the new AVG\n"))
+            choose = int(input("1. Grade that will be used in the new AVG\n"
+                               "2. Automatically choose best 5 mark (4.5) as improve grade |0 - off | 1 - on|"))
             break
         except ValueError:
             print("Please enter a number!")
             continue
     if choose == 1:
-        G = input("Enter the grade that will be used in the new AVG\n")
+        data["gradeG"] = input("Enter the grade that will be used in the new AVG\n")
+    elif choose == 2:
+        data["AutoG"] = int(input("|0 - off | 1 - on|\n"))
     else:
-        pass
-    data["gradeG"] = G
+        print("Please enter a number between 1 and 2")
     settings_save(repr(data))

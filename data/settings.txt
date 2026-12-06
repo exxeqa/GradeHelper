@@ -1,1 +1,1 @@
-{'gradeG': '5'}
+{'gradeG': '5', 'AutoG': 1}
