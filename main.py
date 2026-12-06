@@ -18,7 +18,7 @@ def menu():
             clear_menu()
             continue
         elif choose == 4:
-            data = settings_load
+            data = settings_load()
             print(data)
             settings_change()
         elif choose == 5:

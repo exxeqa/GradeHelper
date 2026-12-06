@@ -5,15 +5,12 @@ def settings_save(changed_data):
         file.write(changed_data)
 
 def settings_load():
-    try:
-        with open(r"C:\GradeHelper\data\settings.txt", "r") as file:
-            data = file.read()
-    except:
-        with open(r"C:\GradeHelper\data\settings.txt", "w") as file:
-            file.write("{}")
-    data = ast.literal_eval(data)
-    print(data)
-    return data
+    with open(r"C:\GradeHelper\data\settings.txt", "r", encoding="utf-8") as file:
+        data = file.read().strip()
+    if not data:
+        return {}
+    return ast.literal_eval(data)
+
 
 def settings_change():
     data = settings_load()
@@ -31,4 +28,4 @@ def settings_change():
     else:
         pass
     data["gradeG"] = G
-    settings_save(data)
+    settings_save(repr(data))

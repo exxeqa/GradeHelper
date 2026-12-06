@@ -6,6 +6,9 @@ avgG = 0
 def grades_check():
     global grades, avgG
     data = data_grade_load()
+    G = settings_load()
+    G = G["gradeG"]
+    G = int(G)
     print(G)
     print(data)
     while True:
