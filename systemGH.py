@@ -1,10 +1,12 @@
 from DataGrades import data_grade_load
+from settings import settings_load
 grades = []
 avgG = 0
 
 def grades_check():
     global grades, avgG
     data = data_grade_load()
+    print(G)
     print(data)
     while True:
         try:
@@ -20,7 +22,6 @@ def grades_check():
     avgG = sum(grades) / len(grades)
     avgG = round(avgG, 2)
     avgN = float(input(f"Which desired grade (avg now: {avgG})? "))
-    G = 5
     B = (avgN*len(grades)-sum(grades)) / (G - avgN)
     B = round(B)
     return B, avgG, avgN, subject
