@@ -8,6 +8,8 @@ def grades_check():
     data = data_grade_load()
     settings_data = settings_load()
 
+    print(data)
+
     while True:
         try:
             subject = input("Which subject would you like to choose? ")
@@ -17,22 +19,26 @@ def grades_check():
             print("Subject does not exist!")
             continue
 
-    print(data)
-
     grades = [i for i in grades if i != '']
     grades = list(map(int, grades))
     print(grades)
 
     G = settings_data["gradeG"]
+    G = int(G)
     avgG = sum(grades) / len(grades)
     avgG = round(avgG, 2)
 
-    if settings_data["AutoG"] == 'True':
+    if settings_data["AutoG"] == int(1):
         avgN = 4.5
     else:
         avgN = float(input(f"Which desired grade (avg now: {avgG})? "))
 
     B = (avgN*len(grades)-sum(grades)) / (G - avgN)
+    B += 0.3
     B = round(B)
+    if B == 0:
+        B = 1
+    else:
+        pass
 
     return B, avgG, avgN, subject

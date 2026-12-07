@@ -43,6 +43,8 @@ def clear_menu():
                 subject = input("Enter subject which you want to delete: ")
                 try:
                     del data[subject]
+                    with open(r"C:\GradeHelper\data\GradeInfo.txt", "w") as file:
+                        file.write(repr(data))
                     break
                 except KeyError:
                     print("Subject does not exist!")
