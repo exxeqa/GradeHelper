@@ -18,7 +18,7 @@ def menu():
             continue
         elif choose == 2:
             needed_grades, avgG, avg_new, subject = grade_fall()
-            print(f"If you get {needed_grades} on {subject} your grade decrease from {avgG} to {avg_new}")
+            print(f"If you get {needed_grades} worst grades on {subject} your grade decrease from {avgG} to {avg_new}")
             continue
         elif choose == 3:
             data_grade_change()
