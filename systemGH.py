@@ -19,15 +19,43 @@ def subj_choose(data):
             continue
         return subject
 
+def grades_mult_load(grades):
+    mult_grades = []
+    for grade in grades:
+        if "*" in grade:
+            grades.remove(grade)
+            mult_grades.append(grade)
+        else:
+            pass
+    return mult_grades, grades
+
+def grades_with_mult(grades):
+    mult_grades, grades = grades_mult_load(grades)
+    mult_grades_weight = 0
+    for grade in mult_grades:
+        grade.split("*")
+        mult_grade = int(grade[0]) * float(grade[1])
+        mult_grades_weight += float(grade[1])
+    return grades, mult_grades, mult_grades_weight
+
 def grades_load(subject, data):
-    global grades
+    global grades, mult_grades, mult_grades_weight
     grades = data[subject]
     grades = [i for i in grades if i != '']
+    for grade in grades:
+        if "*" in grade:
+            grades, mult_grades, mult_grades_weight = grades_with_mult(grades)
+            break
+        else:
+            mult_grades = []
+            mult_grades_weight = 0
+            break
     grades = list(map(int, grades))
-    return grades
+    return grades, mult_grades, mult_grades_weight
 
-def avg_processing(grades):
-    avgG = sum(grades) / len(grades)
+def avg_processing(sum_grades, weight):
+    global avgG
+    avgG = sum_grades / weight
     avgG = round(avgG, 2)
     return avgG
 
@@ -58,9 +86,13 @@ def needed_avg_func(settings_data, mode):
         else:
             return 0
 
+def grades_clue(grades, mult_grades, mult_grades_weight):
+    sum_grades = sum(grades) + sum(mult_grades)
+    weight = len(grades) + mult_grades_weight
+    return sum_grades, weight
 
-def needed_grades_processing(needed_avg, grades, h_g):
-    needed_grades = (needed_avg * len(grades) - sum(grades)) / (h_g - needed_avg)
+def needed_grades_processing(needed_avg, sum_grades, weight, h_g):
+    needed_grades = (needed_avg * weight - sum_grades) / (h_g - needed_avg)
     needed_grades += 0.3
     needed_grades = round(needed_grades)
     if needed_grades == 0:
@@ -73,8 +105,8 @@ def min_grade_fall():
     min_grade = int(input("Enter worst grade "))
     return  min_grade
 
-def avg_global(needed_grades, grades, h_g):
-    avg = (sum(grades) + needed_grades * h_g) / (len(grades) + needed_grades)
+def avg_global(needed_grades, sum_grades, weight, h_g):
+    avg = (sum_grades + needed_grades * h_g) / (weight + needed_grades)
     return avg
 
 def grade_upper():
@@ -84,19 +116,21 @@ def grade_upper():
     print(data)
 
     subject = subj_choose(data)
-    grades = grades_load(subject, data)
+    grades, mult_grades, mult_grades_weight = grades_load(subject, data)
 
     print(grades)
 
+    sum_grades, weight = grades_clue(grades, mult_grades, mult_grades_weight)
+
     h_g = helper_grade(settings_data)
 
-    avgG = avg_processing(grades)
+    avgG = avg_processing(sum_grades, weight)
 
     needed_avg = needed_avg_func(settings_data, 1)
 
-    needed_grades = needed_grades_processing(needed_avg, grades, h_g)
+    needed_grades = needed_grades_processing(needed_avg, sum_grades, weight, h_g)
 
-    avg_new = avg_global(needed_grades, grades, h_g)
+    avg_new = avg_global(needed_grades, sum_grades, weight, h_g)
 
     return needed_grades, avgG, avg_new, subject
 
@@ -107,18 +141,20 @@ def grade_fall():
     print(data)
 
     subject = subj_choose(data)
-    grades = grades_load(subject, data)
+    grades, mult_grades, mult_grades_weight = grades_load(subject, data)
 
     print(grades)
 
+    sum_grades, weight = grades_clue(grades, mult_grades, mult_grades_weight)
+
     min_grade = min_grade_fall()
 
-    avgG = avg_processing(grades)
+    avgG = avg_processing(sum_grades, weight)
 
     needed_avg = needed_avg_func(settings_data, 2)
 
-    needed_grades = needed_grades_processing(needed_avg, grades, min_grade)
+    needed_grades = needed_grades_processing(needed_avg, sum_grades, weight, min_grade)
 
-    avg_new = avg_global(needed_grades, grades, min_grade)
+    avg_new = avg_global(needed_grades, sum_grades, weight, min_grade)
 
     return needed_grades, avgG, avg_new, subject
