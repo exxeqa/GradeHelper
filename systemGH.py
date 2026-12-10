@@ -30,11 +30,13 @@ def grades_mult_load(grades):
     return mult_grades, grades
 
 def grades_with_mult(grades):
-    mult_grades, grades = grades_mult_load(grades)
+    mult_grades_all, grades = grades_mult_load(grades)
     mult_grades_weight = 0
-    for grade in mult_grades:
-        grade.split("*")
-        mult_grade = int(grade[0]) * float(grade[1])
+    mult_grades = []
+    for grade in mult_grades_all:
+        grade = grade.split("*")
+        print(grade)
+        mult_grades.append(int(grade[0]) * float(grade[1]))
         mult_grades_weight += float(grade[1])
     return grades, mult_grades, mult_grades_weight
 
