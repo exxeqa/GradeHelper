@@ -94,6 +94,7 @@ def grades_clue(grades, mult_grades, mult_grades_weight):
     return sum_grades, weight
 
 def needed_grades_processing(needed_avg, sum_grades, weight, h_g):
+    print(needed_avg, sum_grades, weight, h_g)
     needed_grades = (needed_avg * weight - sum_grades) / (h_g - needed_avg)
     needed_grades += 0.3
     needed_grades = round(needed_grades)
@@ -109,6 +110,7 @@ def min_grade_fall():
 
 def avg_global(needed_grades, sum_grades, weight, h_g):
     avg = (sum_grades + needed_grades * h_g) / (weight + needed_grades)
+    avg = round(avg, 2)
     return avg
 
 def grade_upper():
