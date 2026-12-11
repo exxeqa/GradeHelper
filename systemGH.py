@@ -21,37 +21,40 @@ def subj_choose(data):
 
 def grades_mult_load(grades):
     mult_grades = []
+    plain_grades = []
     for grade in grades:
         if "*" in grade:
-            grades.remove(grade)
             mult_grades.append(grade)
         else:
-            pass
-    return mult_grades, grades
+            plain_grades.append(grade)
+    return mult_grades, plain_grades
 
 def grades_with_mult(grades):
-    mult_grades_all, grades = grades_mult_load(grades)
-    mult_grades_weight = 0
+    mult_grades_all, plain = grades_mult_load(grades)
     mult_grades = []
+    mult_grades_weight = 0
     for grade in mult_grades_all:
-        grade = grade.split("*")
-        print(grade)
-        mult_grades.append(int(grade[0]) * float(grade[1]))
-        mult_grades_weight += float(grade[1])
-    return grades, mult_grades, mult_grades_weight
+        value, weight = grade.split("*")
+        mult_grades.append(int(value) * float(weight))
+        mult_grades_weight += float(weight)
+    plain = list(map(int, plain))
+    return plain, mult_grades, mult_grades_weight
 
 def grades_load(subject, data):
     global grades, mult_grades, mult_grades_weight
     grades = data[subject]
     grades = [i for i in grades if i != '']
+    mode = 0
     for grade in grades:
         if "*" in grade:
-            grades, mult_grades, mult_grades_weight = grades_with_mult(grades)
-            break
+            mode += 1
         else:
-            mult_grades = []
-            mult_grades_weight = 0
-            break
+            mode = 0
+    if mode == 0:
+        pass
+    else:
+        grades, mult_grades, mult_grades_weight = grades_with_mult(grades)
+        return grades, mult_grades, mult_grades_weight
     grades = list(map(int, grades))
     return grades, mult_grades, mult_grades_weight
 
