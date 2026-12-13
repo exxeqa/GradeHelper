@@ -30,18 +30,28 @@ def grades_mult_load(grades):
     return mult_grades, plain_grades
 
 def str_check(value, weight):
-    if isinstance(value or weight, str):
-        print(f"Error. grade or multiplier [{value} / {weight}] is text, not value")
+    try:
+        float(value)
+    except ValueError:
+        print(f"Error. grade {value} is text, not value")
         return 1
-    else:
-        return 0
+    try:
+        float(weight)
+    except ValueError:
+        print(f"Error. multiplier {weight} is text, not value")
+        return 1
+    return 0
+
 
 def multiplier_sing_check(grade):
-    if not "*" in grade:
-        print("Error. multiplier sing does not exist. Use *")
+    if "*" not in grade:
+        print("Error. multiplier sign does not exist. Use *")
         return 1
-    else:
-        return 0
+    if grade.count("*") != 1:
+        print("Error. too many * signs")
+        return 1
+    return 0
+
 
 def grades_with_mult(grades):
     mult_grades_all, plain = grades_mult_load(grades)
@@ -50,16 +60,18 @@ def grades_with_mult(grades):
     for grade in mult_grades_all:
         if multiplier_sing_check(grade) == 1:
             continue
-        else:
-            pass
         value, weight = grade.split("*")
         if str_check(value, weight) == 1:
             continue
-        else:
-            pass
         mult_grades.append(float(value) * float(weight))
         mult_grades_weight += float(weight)
-    plain = list(map(float, plain))
+    plain_ok = []
+    for grade in plain:
+        if str_check(grade, grade) == 1:
+            continue
+        plain_ok.append(float(grade))
+    plain = plain_ok
+
     return plain, mult_grades, mult_grades_weight
 
 def grades_load(subject, data):
