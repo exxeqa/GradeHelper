@@ -29,15 +29,37 @@ def grades_mult_load(grades):
             plain_grades.append(grade)
     return mult_grades, plain_grades
 
+def str_check(value, weight):
+    if isinstance(value or weight, str):
+        print(f"Error. grade or multiplier [{value} / {weight}] is text, not value")
+        return 1
+    else:
+        return 0
+
+def multiplier_sing_check(grade):
+    if not "*" in grade:
+        print("Error. multiplier sing does not exist. Use *")
+        return 1
+    else:
+        return 0
+
 def grades_with_mult(grades):
     mult_grades_all, plain = grades_mult_load(grades)
     mult_grades = []
     mult_grades_weight = 0
     for grade in mult_grades_all:
+        if multiplier_sing_check(grade) == 1:
+            continue
+        else:
+            pass
         value, weight = grade.split("*")
-        mult_grades.append(int(value) * float(weight))
+        if str_check(value, weight) == 1:
+            continue
+        else:
+            pass
+        mult_grades.append(float(value) * float(weight))
         mult_grades_weight += float(weight)
-    plain = list(map(int, plain))
+    plain = list(map(float, plain))
     return plain, mult_grades, mult_grades_weight
 
 def grades_load(subject, data):
@@ -49,13 +71,13 @@ def grades_load(subject, data):
         if "*" in grade:
             mode += 1
         else:
-            mode = 0
+            mode += 0
     if mode == 0:
         pass
     else:
         grades, mult_grades, mult_grades_weight = grades_with_mult(grades)
         return grades, mult_grades, mult_grades_weight
-    grades = list(map(int, grades))
+    grades = list(map(float, grades))
     return grades, mult_grades, mult_grades_weight
 
 def avg_processing(sum_grades, weight):
