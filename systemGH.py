@@ -78,6 +78,7 @@ def grades_load(subject, data):
     global grades, mult_grades, mult_grades_weight
     grades = data[subject]
     grades = [i for i in grades if i != '']
+    print(subject, grades)
     mode = 0
     for grade in grades:
         if "*" in grade:
@@ -90,7 +91,7 @@ def grades_load(subject, data):
         grades, mult_grades, mult_grades_weight = grades_with_mult(grades)
         return grades, mult_grades, mult_grades_weight
     grades = list(map(float, grades))
-    return grades, mult_grades, mult_grades_weight
+    return grades, [], 0
 
 def avg_processing(sum_grades, weight):
     global avgG
