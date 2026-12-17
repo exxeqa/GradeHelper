@@ -28,6 +28,25 @@ def data_grade_change():
     with open(r"C:\GradeHelper\data\GradeInfo.txt", "w") as file:
         file.write(str(data))
 
+def grades_subj_change():
+    data = data_grade_load()
+    while True:
+        try:
+            subject = input("Subject, grade which you want to change: ")
+            data[subject] = input("Grade (separate by space): ")
+            break
+        except ValueError:
+            print("Please enter a number!")
+            continue
+    for i in range(amount):
+        key = input("Subject: ")
+        grades = input("Grades (separate by space): ")
+        grades = grades.split(" ")
+        data[key] = grades
+    with open(r"C:\GradeHelper\data\GradeInfo.txt", "w") as file:
+        file.write(str(data))
+
+
 def clear_menu():
     while True:
         print("1. Delete subject\n2. Clear all subjects (all file)")
